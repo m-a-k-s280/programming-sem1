@@ -10,7 +10,6 @@ int main(void) {
 
     srand((unsigned int)time(NULL));
 
-    // Заповнення масиву випадковими числами [-50; 50]
     for (int i = 0; i < SIZE; i++) {
         arr[i] = rand() % 101 - 50;
     }
@@ -21,7 +20,6 @@ int main(void) {
     }
     printf("\n\n");
 
-    // Введення меж діапазону [A, B]
     printf("Введіть межі діапазону A та B (через пробіл): ");
     if (scanf("%d %d", &a, &b) != 2) {
         printf("Помилка вводу.\n");
@@ -34,9 +32,8 @@ int main(void) {
         b = temp;
     }
 
-    // 1. Підрахунок елементів у діапазоні [A, B] та пошук індексу максимального
     int count_in_range = 0;
-    int max_val = arr[0]; // Обов'язкова ініціалізація нульовим елементом
+    int max_val = arr[0]; 
     int max_idx = 0;
 
     for (int i = 0; i < SIZE; i++) {
@@ -49,7 +46,6 @@ int main(void) {
         }
     }
 
-    // 2. Реверс елементів після першого максимального (in-place)
     int left = max_idx + 1;
     int right = SIZE - 1;
     while (left < right) {
