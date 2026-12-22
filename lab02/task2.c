@@ -18,19 +18,17 @@ int main(void) {
         return 1;
     }
 
-    // Перевірка області збіжності ряду для ln(1 + X): -1 < X <= 1
     if (x <= -1.0 || x > 1.0) {
         fprintf(stderr, "Помилка: аргумент X = %.6lf не потрапляє в область збіжності (-1 < X <= 1).\n", x);
         return 1;
     }
 
-    double term = x;       // Перший доданок a_1 = X (при n = 1)
+    double term = x;      
     double sum = 0.0;
     int n = 1;
     int iterations = 0;
     int diverged = 0;
 
-    // Накопичення суми, доки поточний доданок за модулем >= eps
     while (fabs(term) >= eps) {
         if (iterations >= MAX_ITERATIONS) {
             printf("\nПопередження: досягнуто ліміт у %d ітерацій! Точність не досягнута.\n", MAX_ITERATIONS);
@@ -42,7 +40,6 @@ int main(void) {
         iterations++;
         n++;
 
-        // Рекурентний перехід: a_n = a_{n-1} * (-X * (n - 1) / n)
         term = term * (-x * (double)(n - 1) / (double)n);
     }
 
