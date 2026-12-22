@@ -5,7 +5,6 @@
 #define N 4
 
 void print_matrix(int mat[N][N]) {
-    // Row-Major Order: зовнішній цикл по рядках, внутрішній по стовпцях
     for (int i = 0; i < N; i++) {
         for (int j = 0; j < N; j++) {
             printf("%6d", mat[i][j]);
@@ -19,7 +18,6 @@ int main(void) {
 
     srand((unsigned int)time(NULL));
 
-    // Заповнення матриці (Row-Major Order)
     for (int i = 0; i < N; i++) {
         for (int j = 0; j < N; j++) {
             matrix[i][j] = rand() % 99 + 1;
@@ -29,7 +27,6 @@ int main(void) {
     printf("Вихідна матриця (%dx%d):\n", N, N);
     print_matrix(matrix);
 
-    // Транспонування "на місці" (обхід лише верхнього трикутника над головною діагоналлю)
     for (int i = 0; i < N; i++) {
         for (int j = i + 1; j < N; j++) {
             int temp = matrix[i][j];
