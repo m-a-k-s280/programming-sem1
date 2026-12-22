@@ -22,7 +22,6 @@ int main(void) {
         return 1;
     }
 
-    // Валідація вхідних параметрів
     if (x_start >= x_end || dx <= 0.0) {
         fprintf(stderr, "Помилка: необхідно, щоб виконувались умови X_start < X_end та dX > 0.\n");
         return 1;
@@ -32,7 +31,6 @@ int main(void) {
     printf("|      X       |      Y(X)      |\n");
     printf("+--------------+----------------+\n");
 
-    // Додаємо малий допуск (dx * 1e-9), щоб уникнути втрати крайньої правої точки через похибку double
     for (double x = x_start; x <= x_end + dx * 1e-9; x += dx) {
         double y;
 
